@@ -1,4 +1,4 @@
-# MythBoard Wiki
+**Welcome to the MythBoard wiki!**<br>
 If you need any additional help, visit the [Discord](https://discord.gg/DF833eDanm)!
 
 ## Table of Contents
