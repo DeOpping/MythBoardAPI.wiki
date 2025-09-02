@@ -1,7 +1,6 @@
 **Welcome to the MythBoard wiki!**<br>
 If you need any additional help, visit the [Discord](https://discord.gg/DF833eDanm)!
-
-## Table of Contents
+***
 [Commands & Permissions](../Commands)<br>
 [Default Files](../Default-Files)
 > [config.yml](../Default-Files#configyml)<br>
@@ -13,3 +12,4 @@ If you need any additional help, visit the [Discord](https://discord.gg/DF833eDa
 [Scoreboard Creation](../Scoreboard-Creation)<br>
 [Criteria](../Criteria)
 [API](../API)<br>
+[Addons](../Addons)
