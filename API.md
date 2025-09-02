@@ -1,5 +1,10 @@
 # MythBoardAPI
 ```java
+    /**
+     * Get MythBoard's implementation of the {@link MythBoardAPI}
+     * @return {@link MythBoardAPI}
+     * @throws IllegalStateException if the API is not registered. Typically, this only happens if the MythBoard plugin is not enabled yet
+     */
     static @NotNull MythBoardAPI getApi() {
         final MythBoardAPI api = Bukkit.getServicesManager().load(MythBoardAPI.class);
         if (api == null) {
@@ -15,13 +20,135 @@
      */
     @Nullable CriteriaManager getCriteriaManager();
 ```
+# AddonManager
+```java
+    /**
+     * Check if a specific addon is enabled
+     * @param addonId {@link String}
+     * @return <code>true</code> if enabled, <code>false</code> if disabled or not registered
+     */
+    boolean isAddonEnabled(final @NotNull String addonId);
+
+    /**
+     * Get the author of any registered addon
+     * @param addonId {@link String}
+     * @return {@link String}
+     */
+    @NotNull String getAddonAuthor(final @NotNull String addonId);
+
+    /**
+     * Manually register an addon to the {@link AddonManager} from YOUR plugin!<br>
+     * This means you're creating an addon inside your own plugin, not just a simple addon jar.<br><br>
+     * Addons placed inside MythBoard's addons folder are registered automatically and DO NOT need to call this method.
+     * @param addon The {@link MythBoardAddon} to register
+     * @param plugin The {@link JavaPlugin} providing the addon, can be <code>null</code>
+     * @return <code>true</code> if the addon was registered successfully, <code>false</code> if there was already an addon with that ID
+     */
+    boolean register(final @NotNull MythBoardAddon addon, final @NotNull JavaPlugin plugin);
+```
+# MythBoardAddon
+```java
+/**
+ *
+ * This defines a class as the main class of any addon.<br>
+ * This class determines what happens when the addon is enabled or disabled.
+ * <br><br>
+ * When the MythBoard plugin is reloaded, the {@link MythBoardAddon#onDisable()} method<br>
+ * is called, then {@link MythBoardAddon#onEnable()}, essentially restarting the addon.
+ */
+public interface MythBoardAddon {
+
+    /**
+     * Called when enabling the addon
+     * @return <code>true</code> if the addon was enabled successfully, <code>false</code> if not
+     */
+    boolean onEnable();
+
+    /**
+     * Called when disabling the addon
+     */
+    void onDisable();
+
+    /**
+     * The ID of your addon, must be unique
+     * @return {@link String}
+     */
+    @NotNull String getId();
+
+    /**
+     * The name of your addon
+     * @return {@link String}
+     */
+    @NotNull String getName();
+
+    /**
+     * The author who made the addon
+     * @return {@link String}
+     */
+    @NotNull String getAuthor();
+
+}
+```
+# MythBoardAddonMeta
+```java
+/**
+ * A wrapper of information regarding a {@link MythBoardAddon}
+ */
+public interface MythBoardAddonMeta {
+
+    /**
+     * Returns the addon's ID
+     * @return {@link String}
+     */
+    @NotNull String getId();
+
+    /**
+     * Returns the addon's author
+     * @return {@link String}
+     */
+    @NotNull String getAuthor();
+
+    /**
+     * Returns the addon's name
+     * @return {@link String}
+     */
+    @NotNull String getName();
+
+    /**
+     * Returns the plugin that registered the addon (if any)
+     * @return {@link String} plugin name, or <code>null</code> if no plugin registered the addon
+     */
+    @Nullable String getPluginName();
+
+}
+```
 # CriteriaManager
 ```java
     /**
      * Register a criteria
-     * @param criteria Your implementation of {@link CriteriaType}
+     * @param criteria Your {@link CriteriaType}
+     * @param addon Your {@link MythBoardAddon}
+     * @return <code>true</code> if registered, <code>false</code> if a criteria with that ID already exists
      */
-    void register(final @NotNull CriteriaType criteria);
+    boolean register(final @NotNull CriteriaType criteria, final @NotNull MythBoardAddon addon);
+
+    /**
+     * Unregister a criteria by its ID
+     * @param criteriaId Your {@link CriteriaType} ID
+     * @param addon Your {@link MythBoardAddon}
+     * @return <code>true</code> if unregistered, <code>false</code> if it was not present or from your addon
+     */
+    boolean unregister(final @NotNull String criteriaId, final @NotNull MythBoardAddon addon);
+
+    /**
+     * Unregister a criteria
+     * @param criteria Your {@link CriteriaType}
+     * @param addon Your {@link MythBoardAddon}
+     * @return <code>true</code> if unregistered, <code>false</code> if it was not present or from your addon
+     */
+    default boolean unregister(final @NotNull CriteriaType criteria, final @NotNull MythBoardAddon addon) {
+        return unregister(criteria.getId(), addon);
+    }
 
     /**
      * Checks if a {@link CriteriaType} with this ID exists in the registry
@@ -61,63 +188,3 @@
      */
     boolean meets(final @NotNull Player player);
 ```
-
-# Creating A Criteria
-You can create your own custom criteria using the API!<br>
-More specifically, you'll be implementing your own criteria type.
-```java
-public class ExampleCriteriaType implements CriteriaType {
-
-    @Override
-    public @NotNull String getId() {
-        // Your criteria ID
-        // Must be unique
-        // Not case sensitive
-        return "EXAMPLE"
-    }
-
-    @Override
-    public @NotNull CriteriaInstance create(@NotNull Map<String, Object> options) {
-        // The options map are the options in the scoreboard's config for this criteria!
-
-        // It's important to practice safe casting and null checks
-        String balanceString = (String) options.getOrDefault("balance", "0");
-
-        double balance;
-        try {
-            balance = Double.parseDouble(balanceString);
-        }
-        catch (NumberFormatExecption exception) {
-            // Handle exception
-            balance = 0.0d;
-        }
-
-        // Return the conditions you want the player to meet
-        // player is the player being checked against
-        // You're actually returning a CriteriaInstance here
-        return player -> {
-            double playerBalance = ...;      // Get player's balance
-            return playerBalance >= balance; // Return true if their balance is >= the required balance
-        };
-    }
-
-}
-```
-Now it just comes down to registering your new criteria!<br>
-To achieve this, utilize the API's CriteriaManager.
-```java
-public class YourMainClass extends JavaPlugin {
-
-    @Override
-    public void onEnable() {
-        // Get the API
-        MythBoardAPI api = MythBoardAPI.getApi();
-
-        // null check
-        if (api != null) {
-            CriteriaManager manager = api.getCriteriaManager(); // Get the CriteriaManager
-            manager.register(new ExampleCriteriaType());        // Register your CriteriaType
-        }
-    }
-
-}
