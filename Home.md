@@ -10,6 +10,6 @@ If you need any additional help, visit the [Discord](https://discord.gg/DF833eDa
 > [scoreboards/example-combat.yml](./Default-Files#scoreboardsexample-combatyml)<br>
 
 [Scoreboard Creation](../Scoreboard-Creation)<br>
-[Criteria](./Criteria)
+[Criteria](./Criteria)<br>
 [API](./API)<br>
 [Addons](./Addons)
