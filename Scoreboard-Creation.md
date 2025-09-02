@@ -35,9 +35,11 @@ criteria:
       permission: 'group.vip'
       default: true
 ```
-Notice the first criteria is an OR criteria. The two PERMISSION criteria are actually children of the OR criteria.<br>
-In this case, we need **either** the `scoreboard.example` permission, or the `group.vip` permission.<br>
-You can add as many criteria as you like! You can mix `and`/`or` criteria!
+Notice the first criteria is an `OR` criteria. The two `PERMISSION` criteria are actually children of the OR criteria.<br>
+In this case, we need **either** the `scoreboard.example` permission, or the `group.vip` permission.
+
+You can add as many criteria as you like! You can mix `and`/`or` criteria!<br>
+You can read more about the different types of criteria [here](../Criteria)!
 # Lines
 ```yml
 lines:
