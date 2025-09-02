@@ -86,3 +86,13 @@ lines:
   delay: 60
 ```
 We can customize further by adding a delay. This delay is only for the first frame. In this example, the first frame will remain on screen for 60 ticks (3 seconds), before moving to the next frame. The next frames will go at the interval's speed. This is basically a delayed start to the animation.
+## Dynamic Lines
+Dynamic lines are used to update placeholders!<br>
+Without this, even ever-changing placeholders will remain static!<br>
+To make a line dynamic, prefix it with `d|`.
+```yml
+lines:
+  - frames: 'd|<green>$%vault_eco_balance%`
+```
+In this example, it's important the frame is dynamic, otherwise the player's balance won't update!<br>
+It's important to know, however, dynamic lines won't work if there's more than one frame.
