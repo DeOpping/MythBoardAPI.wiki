@@ -2,7 +2,7 @@
 If you need any additional help, visit the [Discord](https://discord.gg/DF833eDanm)!
 
 ## Table of Contents
-[API](../API)<br>
+[Commands & Permissions](../Commands)<br>
 [Default Files](../Default-Files)
 > [config.yml](../Default-Files#configyml)<br>
 > [lang.yml](../Default-Files#langyml)<br>
@@ -12,3 +12,4 @@ If you need any additional help, visit the [Discord](https://discord.gg/DF833eDa
 
 [Scoreboard Creation](../Scoreboard-Creation)<br>
 [Criteria](../Criteria)
+[API](../API)<br>
